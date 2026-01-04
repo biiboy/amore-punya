@@ -1,0 +1,1459 @@
+{
+	"info": {
+		"_postman_id": "unique-id-here",
+		"name": "Amores",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"your_password_here\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/login",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Forgot Clock In",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"tanggal\": \"2024-01-15\",\n    \"start_time\": \"08:00\",\n    \"reason\": \"Forgot to check in\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/forgot-clock-in",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"forgot-clock-in"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Forgot Clock Out",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"tanggal\": \"2024-01-15\",\n    \"end_time\": \"17:00\",\n    \"reason\": \"Forgot to check out\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/forgot-clock-out",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"forgot-clock-out"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Attendance",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/attendance",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"attendance"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Attendance History",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/attendance/history",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"attendance",
+						"history"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get User",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/user",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"user"
+					]
+				}
+			},
+			"response": []
+		},
+        {
+			"name": "Check Pin",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/pin/check",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"pin",
+						"check"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update Pin",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"pin_code\": \"{pin}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/pin/update",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"pin",
+						"update"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Validate Pin",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"pin_code\": \"{pin}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/pin/validate",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"pin",
+						"validate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit OTP",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"{email}\",\n    \"otp\": \"{otp}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/password/otp",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"password",
+						"otp"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Profile",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/profile",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"profile"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Schedules",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/schedules",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"schedules"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Sign Out",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/logout",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		
+				{
+					"name": "Get Documents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/document",
+							"host": ["{{base_url}}"],
+							"path": ["document"]
+						}
+					}
+				},
+				{
+					"name": "Delete Document",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"{document_id}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/document/delete",
+							"host": ["{{base_url}}"],
+							"path": ["document", "delete"]
+						}
+					}
+				},
+				{
+					"name": "Get Education",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/education",
+							"host": ["{{base_url}}"],
+							"path": ["education"]
+						}
+					}
+				},
+				{
+					"name": "Delete Education",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"{education_id}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/education/delete",
+							"host": ["{{base_url}}"],
+							"path": ["education", "delete"]
+						}
+					}
+				},
+				{
+					"name": "Get Family",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/family",
+							"host": ["{{base_url}}"],
+							"path": ["family"]
+						}
+					}
+				},
+				{
+					"name": "Create Family Member",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"{name}\",\n    \"relation\": \"{relation}\",\n    \"contact\": \"{contact}\",\n    \"address\": \"{address}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/family",
+							"host": ["{{base_url}}"],
+							"path": ["family"]
+						}
+					}
+				},
+				{
+					"name": "Delete Family Member",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwt_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": \"{family_id}\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/family/delete",
+							"host": ["{{base_url}}"],
+							"path": ["family", "delete"]
+						}
+					}
+				},
+        {
+			"name": "Get Loan Data",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/loan",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"loan"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Reimbursement Data",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/reimbursement",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"reimbursement"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Overtime Data",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/overtime",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"overtime"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Change Password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"{email}\",\n    \"new_password\": \"{new_password}\",\n    \"old_password\": \"{old_password}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/password/change",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"password",
+						"change"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Request Password Reset Email",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"{email}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/password/email",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"password",
+						"email"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reset Password",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"{email}\",\n    \"otp\": \"{otp}\",\n    \"password\": \"{password}\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/password/reset",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"password",
+						"reset"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+            "name": "Get Payslip",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/payslip",
+                    "host": ["{{base_url}}"],
+                    "path": ["payslip"]
+                }
+            }
+        },
+        {
+            "name": "Get Provinces",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/provinces",
+                    "host": ["{{base_url}}"],
+                    "path": ["provinces"]
+                }
+            }
+        },
+        {
+            "name": "Get Cities by Province",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/cities/{province_id}",
+                    "host": ["{{base_url}}"],
+                    "path": ["cities", "{province_id}"]
+                }
+            }
+        },
+        {
+            "name": "Get Districts by City",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/districts/{city_id}",
+                    "host": ["{{base_url}}"],
+                    "path": ["districts", "{city_id}"]
+                }
+            }
+        },
+        {
+            "name": "Get Villages by District",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/villages/{district_id}",
+                    "host": ["{{base_url}}"],
+                    "path": ["villages", "{district_id}"]
+                }
+            }
+        },
+        {
+            "name": "Get Profile",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/profile",
+                    "host": ["{{base_url}}"],
+                    "path": ["profile"]
+                }
+            }
+        },
+        {
+            "name": "Update Contact Profile",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"employee\": {\n        \"province_id\": \"{province_id}\",\n        \"city_id\": \"{city_id}\",\n        \"district_id\": \"{district_id}\",\n        \"village_id\": \"{village_id}\",\n        \"kode_pos\": \"{postcode}\",\n        \"alamat\": \"{address}\",\n        \"telpon\": \"{phone}\",\n        \"rt\": \"{rt}\",\n        \"rw\": \"{rw}\"\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/profile/update-contact",
+                    "host": ["{{base_url}}"],
+                    "path": ["profile", "update-contact"]
+                }
+            }
+        },
+        {
+            "name": "Update Personal Profile",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"name\": \"{name}\",\n    \"employee\": {\n        \"name\": \"{name}\",\n        \"nik\": \"{nik}\",\n        \"status_pernikahan\": \"{marital_status}\",\n        \"jenis_kelamin\": \"{gender}\",\n        \"kewarganegaraan\": \"{nationality}\",\n        \"tanggal_lahir\": \"{birth_date}\"\n    }\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/profile/update-personal",
+                    "host": ["{{base_url}}"],
+                    "path": ["profile", "update-personal"]
+                }
+            }
+        },
+        {
+            "name": "Get Employees",
+            "request": {
+                "method": "GET",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/employees",
+                    "host": ["{{base_url}}"],
+                    "path": ["employees"]
+                }
+            }
+        },
+        {
+            "name": "Create Shift Transfer",
+            "request": {
+                "method": "POST",
+                "header": [
+                    {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                    },
+                    {
+                        "key": "Authorization",
+                        "value": "Bearer {{jwt_token}}",
+                        "type": "text"
+                    }
+                ],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n    \"user_id\": \"{user_id}\",\n    \"date\": \"{date}\",\n    \"target_employee_id\": \"{target_employee_id}\"\n}"
+                },
+                "url": {
+                    "raw": "{{base_url}}/shift-transfer",
+                    "host": ["{{base_url}}"],
+                    "path": ["shift-transfer"]
+                }
+            }
+        },
+		{
+			"name": "Get Leave Type",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/leave/type",
+					"host": ["{{base_url}}"],
+					"path": ["leave", "type"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Leave Data",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/leave",
+					"host": ["{{base_url}}"],
+					"path": ["leave"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Check-In",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "start_time",
+							"value": "08:00:00",
+							"type": "text"
+						},
+						{
+							"key": "lat",
+							"value": "-6.200000",
+							"type": "text"
+						},
+						{
+							"key": "lng",
+							"value": "106.816666",
+							"type": "text"
+						},
+						{
+							"key": "proof_image",
+							"type": "file"
+						},
+						{
+							"key": "face_recognition",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/clock-in",
+					"host": ["{{base_url}}"],
+					"path": ["clock-in"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Check-Out",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "end_time",
+							"value": "17:00:00",
+							"type": "text"
+						},
+						{
+							"key": "lat",
+							"value": "-6.200000",
+							"type": "text"
+						},
+						{
+							"key": "lng",
+							"value": "106.816666",
+							"type": "text"
+						},
+						{
+							"key": "proof_image",
+							"type": "file"
+						},
+						{
+							"key": "face_recognition",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/clock-out",
+					"host": ["{{base_url}}"],
+					"path": ["clock-out"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Upload Checkpoint",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "end_time",
+							"value": "17:00:00",
+							"type": "text"
+						},
+						{
+							"key": "lat",
+							"value": "-6.200000",
+							"type": "text"
+						},
+						{
+							"key": "lng",
+							"value": "106.816666",
+							"type": "text"
+						},
+						{
+							"key": "proof_image",
+							"type": "file"
+						},
+						{
+							"key": "face_recognition",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/checkpoint",
+					"host": ["{{base_url}}"],
+					"path": ["checkpoint"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Change Avatar",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "avatar",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/profile",
+					"host": ["{{base_url}}"],
+					"path": ["profile"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Document",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "name",
+							"value": "Document Name",
+							"type": "text"
+						},
+						{
+							"key": "attachment",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/document",
+					"host": ["{{base_url}}"],
+					"path": ["document"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Education",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "institute",
+							"value": "Example Institute",
+							"type": "text"
+						},
+						{
+							"key": "degree",
+							"value": "Bachelor's Degree",
+							"type": "text"
+						},
+						{
+							"key": "major",
+							"value": "Computer Science",
+							"type": "text"
+						},
+						{
+							"key": "year",
+							"value": "2024",
+							"type": "text"
+						},
+						{
+							"key": "file",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/education",
+					"host": ["{{base_url}}"],
+					"path": ["education"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Loan",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "amount",
+							"value": "100000",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Personal Loan",
+							"type": "text"
+						},
+						{
+							"key": "description",
+							"value": "For home renovation",
+							"type": "text"
+						},
+						{
+							"key": "lampiran",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/loan",
+					"host": ["{{base_url}}"],
+					"path": ["loan"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Reimbursement",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "amount",
+							"value": "50000",
+							"type": "text"
+						},
+						{
+							"key": "title",
+							"value": "Travel Expense",
+							"type": "text"
+						},
+						{
+							"key": "description",
+							"value": "Client meeting reimbursement",
+							"type": "text"
+						},
+						{
+							"key": "lampiran",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/reimbursement",
+					"host": ["{{base_url}}"],
+					"path": ["reimbursement"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Overtime",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "overtime_date",
+							"value": "2024-12-01",
+							"type": "text"
+						},
+						{
+							"key": "start_time",
+							"value": "18:00",
+							"type": "text"
+						},
+						{
+							"key": "end_time",
+							"value": "20:00",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "Completed urgent tasks",
+							"type": "text"
+						},
+						{
+							"key": "before_image",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/overtime",
+					"host": ["{{base_url}}"],
+					"path": ["overtime"]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Submit Leave",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "multipart/form-data"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwt_token}}"
+					}
+				],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "tipe_cuti",
+							"value": "Annual Leave",
+							"type": "text"
+						},
+						{
+							"key": "start_date",
+							"value": "2024-12-20",
+							"type": "text"
+						},
+						{
+							"key": "end_date",
+							"value": "2024-12-25",
+							"type": "text"
+						},
+						{
+							"key": "message",
+							"value": "Family vacation",
+							"type": "text"
+						},
+						{
+							"key": "attachment",
+							"type": "file"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{base_url}}/leave",
+					"host": ["{{base_url}}"],
+					"path": ["leave"]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://your-api-domain.com",
+			"type": "string"
+		},
+		{
+			"key": "jwt_token",
+			"value": "your_jwt_token_here",
+			"type": "string"
+		}
+	]
+}
